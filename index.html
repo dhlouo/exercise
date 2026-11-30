@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 운동 · 항암 중 집에서</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf8f4;--card:#fff;--ink:#1f2933;--sub:#667085;--line:#e6e2d9;--g:#4a7c59;--gbg:#edf3ee;--y:#b7791f;--ybg:#fbf1e1;--r:#a84a44;--rbg:#f8e9e7;--b:#2b6080;--bbg:#e8f0f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--card:#1e2327;--ink:#eef1f3;--sub:#a3adb7;--line:#303840;--g:#7fb48f;--gbg:#1d2a21;--y:#e2ad5a;--ybg:#2c2418;--r:#e08a84;--rbg:#2e1e1d;--b:#7db3d3;--bbg:#1a2832}}
+:root[data-theme="dark"]{--bg:#15181b;--card:#1e2327;--ink:#eef1f3;--sub:#a3adb7;--line:#303840;--g:#7fb48f;--gbg:#1d2a21;--y:#e2ad5a;--ybg:#2c2418;--r:#e08a84;--rbg:#2e1e1d;--b:#7db3d3;--bbg:#1a2832}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 2px}
+.sub{color:var(--sub);margin:0 0 18px;font-size:16px}
+h2{font-size:20px;margin:28px 0 10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days button{padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;position:relative}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button.today::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--y)}
+.theme{margin:18px 0 4px;font-size:24px;font-weight:800}
+.desc{color:var(--sub);margin:0 0 16px;font-size:16px}
+.q{font-weight:700;margin:6px 0 8px}
+.lv{display:grid;gap:8px}
+.lv button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.lv button b{display:block;font-size:19px}
+.lv button small{color:var(--sub);font-size:15px}
+.lv .e{font-size:26px}
+.lv button[aria-pressed=true][data-l=g]{border-color:var(--g);background:var(--gbg)}
+.lv button[aria-pressed=true][data-l=y]{border-color:var(--y);background:var(--ybg)}
+.lv button[aria-pressed=true][data-l=r]{border-color:var(--r);background:var(--rbg)}
+.plan{margin-top:16px;border-radius:20px;padding:6px 16px 12px;border:2px solid var(--line)}
+.plan.g{background:var(--gbg);border-color:var(--g)}.plan.y{background:var(--ybg);border-color:var(--y)}.plan.r{background:var(--rbg);border-color:var(--r)}
+.plan h3{margin:12px 0 4px;font-size:18px}
+.item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.item:first-of-type{border-top:0}
+.item input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--g)}
+.item b{display:block}
+.item span{color:var(--sub);font-size:15px}
+.item input:checked+div b{text-decoration:line-through;opacity:.55}
+.done{display:none;margin-top:12px;padding:14px;border-radius:14px;background:var(--card);text-align:center;font-weight:700}
+.done.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card ul{margin:0;padding-left:20px;color:var(--ink)}
+.card li{margin:3px 0}
+.warn{border-left:6px solid var(--r)}.stop{border-left:6px solid var(--y)}
+.cyc{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cyc input{width:84px;font:inherit;font-size:20px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.tip{padding:14px 16px;border-radius:16px;background:var(--bbg);border-left:6px solid var(--b)}
+.foot{color:var(--sub);font-size:14px;margin-top:26px}
+body{font-size:22px}h1{font-size:36px}h2{font-size:27px}.sub{font-size:20px}.theme{font-size:31px}.desc{font-size:20px}.days button{font-size:22px;padding:14px 0}.lv button b{font-size:25px}.lv button small{font-size:19px}.lv button{min-height:76px}.item span{font-size:19px}.item input{width:34px;height:34px}.plan h3{font-size:23px}.card h3{font-size:23px}.cyc input{font-size:24px;width:96px}.foot{font-size:17px}
+.hsum{padding:14px 16px;border-radius:16px;background:var(--gbg);border-left:6px solid var(--g);margin-bottom:10px}
+.hrow{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line)}.hrow i{color:var(--sub)}
+.gbf{display:grid;gap:8px;margin-bottom:12px}.gbf input,.gbf textarea{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}.gbf textarea{min-height:96px;resize:vertical}
+.gbf button{font:inherit;font-weight:800;padding:14px;border-radius:14px;border:0;background:var(--g);color:#fff;cursor:pointer}.gbf button:disabled{opacity:.5}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}.msg p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}.msg small{color:var(--sub)}.del{font:inherit;font-size:16px;border:0;background:none;color:var(--r);cursor:pointer;float:right}
+#gbnote{display:none}
+.hd summary{cursor:pointer;font-weight:700;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.hd summary::-webkit-details-marker{display:none}
+.hd summary::after{content:"▾";font-size:22px;color:var(--sub)}
+.hd[open] summary::after{content:"▴"}
+.hd[open] summary{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>오늘의 운동</h1>
+<p class="sub">항암 중 집에서 하는 요일별 운동</p>
+
+<div class="days" id="days" role="group" aria-label="요일 고르기"></div>
+<div class="theme" id="theme"></div>
+<p class="desc" id="desc"></p>
+
+<div class="q">오늘 몸 상태는 어때요?</div>
+<div class="lv" id="lv">
+<button data-l="g"><span class="e">🟢</span><span><b>괜찮아요</b><small>기본 운동</small></span></button>
+<button data-l="y"><span class="e">🟡</span><span><b>조금 피곤해요</b><small>짧은 운동</small></span></button>
+<button data-l="r"><span class="e">🔴</span><span><b>힘들어요</b><small>누워서 하는 운동 5분</small></span></button>
+</div>
+
+<div class="plan" id="plan" aria-live="polite"></div>
+<div class="done" id="done">🎉 오늘 운동 끝! 정말 잘했어요.</div>
+
+<h2>항암 주기에 맞추기</h2>
+<div class="cyc"><label for="cd">항암 후</label><input id="cd" type="number" inputmode="numeric" min="1" max="30" placeholder="몇"><span>일째</span></div>
+<div class="tip" id="tip">날짜를 넣으면 오늘 알맞은 운동을 알려줘요.</div>
+
+<h2>실내 자전거 안전하게</h2>
+<div class="card"><ul>
+<li>오르내릴 때 손잡이를 잡고 천천히. 처음엔 가족이 옆에.</li>
+<li>안장은 페달이 가장 아래일 때 무릎이 살짝 굽혀지는 높이.</li>
+<li>저항은 가장 낮게 시작. 대화할 수 있는 정도가 알맞아요.</li>
+<li>손발이 저리면 미끄럽지 않은 신발을 신어요.</li>
+<li>관을 뺀 자리가 당기지 않게 허리를 세우고 타요.</li>
+<li>물병은 손 닿는 곳에.</li></ul></div>
+
+<h2>안전 안내</h2>
+<div class="card warn"><h3>이런 날은 쉬어요</h3><ul>
+<li>38℃ 이상 열 (운동보다 병원 연락이 먼저)</li>
+<li>심한 구토나 설사, 어지러움</li>
+<li>혈소판이나 혈색소가 낮다고 들은 날</li></ul></div>
+<div class="card stop"><h3>이럴 땐 바로 멈춰요</h3><ul>
+<li>가슴 통증이나 답답함</li>
+<li>숨이 많이 참, 어지러움</li>
+<li>새로 생긴 통증</li></ul></div>
+
+<h2>처음 시작할 때</h2>
+<div class="card"><ul>
+<li>처음 1~2주는 시간과 횟수의 <b>절반부터</b>.</li>
+<li>괜찮으면 며칠마다 1~2분, 1~2회씩 늘려요.</li>
+<li>한 번에 어려우면 아침·오후로 나눠도 좋아요.</li>
+<li>운동 강도는 주치의 선생님께 한 번 확인받아요.</li></ul></div>
+
+<h2>📅 나의 운동 기록</h2>
+<div class="hsum" id="hsum"></div>
+<details class="hd"><summary>최근 14일 기록 보기</summary><div id="hist"></div></details>
+
+<div hidden><h2>💌 응원 방명록</h2>
+<div class="card" id="gbnote">방명록은 초대받은 가족이 로그인한 상태로 링크를 열면 쓸 수 있어요.</div>
+<div class="gbf" id="gbform">
+<input id="gbn" maxlength="20" placeholder="이름 (예: 딸 지은)" aria-label="이름">
+<textarea id="gbt" maxlength="300" placeholder="응원 메시지를 남겨 주세요" aria-label="응원 메시지"></textarea>
+<button id="gbpost">응원 남기기</button>
+</div>
+<div id="gbl"></div></div>
+
+<p class="foot">미국임상종양학회(ASCO) 2022 지침과 진행암 환자 운동 연구를 바탕으로 만든 일반 안내예요. 주치의 선생님의 지시가 항상 우선입니다.</p>
+</main>
+
+<script>
+var N=["월","화","수","목","금","토","일"];
+var D=[
+{t:"자전거로 여는 한 주",d:"자전거와 다리 근육 운동을 함께 해요.",g:[["준비 3분","앉아서 어깨 돌리기 10번, 발목 돌리기 양쪽 10번"],["실내 자전거 10~15분","편안한 속도, 대화가 가능한 정도"],["의자에서 앉았다 일어서기 8~10번 × 2번","손으로 의자를 짚어도 괜찮아요"],["까치발 들기 10번 × 2번","의자 등받이를 잡고"],["마무리 스트레칭 3분","종아리, 허벅지 뒤 천천히 늘리기"]],y:[["실내 자전거 5분","가장 가벼운 저항으로 아주 천천히"],["의자에서 앉았다 일어서기 5번",""],["스트레칭 3분","종아리, 허벅지 뒤"]],gm:25,ym:10},
+{t:"바깥 공기 마시는 날",d:"걷기와 팔·어깨 운동을 해요.",g:[["준비 3분","어깨 돌리기, 팔 가볍게 흔들기"],["걷기 10~15분","집 근처를 천천히. 추운 날은 집 안이나 복도에서"],["벽 짚고 팔굽혀펴기 8~10번 × 2번","벽에서 한 걸음 떨어져서"],["팔 앞으로 들기 10번 × 2번","맨손으로, 어깨 높이까지만"],["마무리 스트레칭 3분","가슴 펴기, 어깨 늘리기"]],y:[["집 안 걷기 5분","벽이나 가구를 잡을 수 있는 곳에서"],["벽 짚고 팔굽혀펴기 5번",""],["어깨 돌리기 10번",""]],gm:25,ym:8},
+{t:"자전거 리듬 타기",d:"조금 빠르게, 다시 편하게. 리듬을 바꿔 지루하지 않게 해요.",g:[["준비 3분","앉아서 발목·어깨 돌리기"],["자전거 편하게 3분",""],["조금 빠르게 1분 + 편하게 2분, 3번 반복","빠를 때도 숨이 차서 말을 못 할 정도는 아니게"],["자전거 편하게 2분","천천히 마무리"],["의자 잡고 한 발 서기 양쪽 10초 × 3번","균형 감각 지키기. 꼭 의자를 잡고"]],y:[["실내 자전거 5분","편한 속도 그대로"],["의자 잡고 한 발 서기 양쪽 2번",""]],gm:22,ym:8},
+{t:"가족과 함께 걷는 날",d:"이야기 나누며 걸어요. 오늘은 함께하는 게 운동이에요.",g:[["함께 산책 15~20분","대화하며 천천히"],["돌아와서 스트레칭 5분","종아리, 허벅지 뒤, 가슴 펴기"]],y:[["함께 걷기 10분 이내","힘들면 바로 쉬기"],["앉아서 스트레칭","어깨, 종아리"]],gm:25,ym:10},
+{t:"자전거와 온몸 운동",d:"한 주 동안 한 동작을 모두 모아 해요.",g:[["준비 3분",""],["실내 자전거 10분","편안한 속도"],["온몸 4가지, 각 8~10번","앉았다 일어서기 → 벽 팔굽혀펴기 → 까치발 → 앉아서 무릎 펴기"],["힘이 남으면 4가지 한 바퀴 더",""],["마무리 스트레칭 3분",""]],y:[["실내 자전거 5분",""],["앉았다 일어서기 5번",""],["앉아서 무릎 펴기 양쪽 5번",""]],gm:25,ym:10},
+{t:"좋아하는 노래와 함께",d:"좋아하는 노래 서너 곡이 끝날 때까지 페달을 돌려요.",g:[["노래 3~4곡 동안 실내 자전거","약 10~15분, 편안한 속도"],["또는 화분 돌보기, 가벼운 정리처럼 집 안에서 움직이기","무거운 것 들기는 빼고"],["스트레칭 5분",""]],y:[["노래 1~2곡 동안 자전거나 집 안 걷기",""],["앉아서 스트레칭",""]],gm:20,ym:7},
+{t:"쉬어 가는 날",d:"몸을 풀어 주고, 원하면 짧게 걸어요.",g:[["스트레칭 10분","목, 어깨, 가슴, 종아리, 허벅지 뒤 천천히"],["원하면 짧은 산책 5~10분","가족과 함께"]],y:[["앉아서 스트레칭 5분",""]],gm:15,ym:5}
+];
+var R=[["천천히 깊게 숨쉬기 5번","코로 들이쉬고, 입으로 길게 내쉬기"],["발목 펌프 10번","누운 채로 발끝을 몸 쪽으로 당겼다가 밀기"],["손 쥐었다 펴기 10번","주먹을 천천히 쥐었다 활짝 펴기"],["무릎 굽혔다 펴기 양쪽 5번","누워서 발뒤꿈치를 침대에 끌듯이"],["물 한 컵, 그리고 푹 쉬기","좋아하는 음악이나 라디오와 함께"]];
+var LN={g:"🟢 괜찮아요",y:"🟡 조금 피곤해요",r:"🔴 힘든 날"};
+var now=new Date(),todayIdx=(now.getDay()+6)%7,day=todayIdx,lvl="g",checks={};
+var key="ex-"+now.getFullYear()+"-"+now.getMonth()+"-"+now.getDate();
+try{var s=localStorage.getItem(key);if(s)checks=JSON.parse(s)||{};var l=localStorage.getItem("ex-level");if(l)lvl=l}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(checks));localStorage.setItem("ex-level",lvl)}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(){
+ var h="";N.forEach(function(n,i){h+='<button data-d="'+i+'" aria-pressed="'+(i===day)+'" class="'+(i===todayIdx?"today":"")+'">'+n+'</button>'});
+ $("days").innerHTML=h;
+ var D0=D[day];$("theme").textContent=D0.t;$("desc").textContent=D0.d;
+ Array.prototype.forEach.call($("lv").children,function(b){b.setAttribute("aria-pressed",b.dataset.l===lvl)});
+ var items=lvl==="g"?D0.g:lvl==="y"?D0.y:R;
+ var mins=lvl==="g"?"약 "+D0.gm+"분":lvl==="y"?"약 "+D0.ym+"분":"5분 이내";
+ var p='<h3>'+LN[lvl]+' · '+mins+'</h3>';
+ items.forEach(function(it,i){var k=day+lvl+i;p+='<label class="item"><input type="checkbox" data-k="'+k+'"'+(checks[k]?" checked":"")+'><div><b>'+esc(it[0])+'</b>'+(it[1]?'<span>'+esc(it[1])+'</span>':"")+'</div></label>'});
+ if(lvl==="r")p+='<span style="color:var(--sub);font-size:19px">이런 날이 며칠 이어지거나 열이 나면 병원에 알려 주세요.</span>';
+ else p+='<span style="color:var(--sub);font-size:19px">🔴 힘든 날은 위에서 "힘들어요"를 눌러요.</span>';
+ var el=$("plan");el.className="plan "+lvl;el.innerHTML=p;
+ doneCheck();
+}
+function doneCheck(){var bx=document.querySelectorAll("#plan input"),all=bx.length>0;bx.forEach(function(b){if(!b.checked)all=false});$("done").className="done"+(all?" on":"")}
+$("days").onclick=function(e){var b=e.target.closest("button");if(b){day=+b.dataset.d;render()}};
+$("lv").onclick=function(e){var b=e.target.closest("button");if(b){lvl=b.dataset.l;save();render()}};
+$("plan").onchange=function(e){if(e.target.dataset.k){checks[e.target.dataset.k]=e.target.checked;save();doneCheck();rec()}};
+$("cd").oninput=function(){
+ var n=+this.value,t="날짜를 넣으면 오늘 알맞은 운동을 알려줘요.";
+ if(n>=1&&n<=3)t="🔴 또는 🟡 피로·메스꺼움이 심한 때예요. 무리하지 말고 누워서 하는 운동부터.";
+ else if(n>=4&&n<=7)t="🟡에서 🟢로 천천히 조금씩 회복하는 때예요.";
+ else if(n>=8&&n<=12)t="감염에 가장 약한 때예요. 집 안에서만 운동하고, 사람 많은 곳은 피해요.";
+ else if(n>=13)t="🟢 컨디션이 가장 좋은 때예요. 다음 항암 전까지 체력을 쌓아요.";
+ $("tip").textContent=t};
+var LE={g:"🟢",y:"🟡",r:"🔴"},uid=null,dbm=null,recs={},hist={},gb=[];
+function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var tk=dkey(now);
+try{hist=JSON.parse(localStorage.getItem("ex-hist")||"{}")||{};$("gbn").value=localStorage.getItem("ex-name")||""}catch(e){}
+function rec(){var bx=document.querySelectorAll("#plan input"),n=0;bx.forEach(function(b){if(b.checked)n++});
+ hist[tk]={l:lvl,d:day,n:n,t:bx.length};
+ try{localStorage.setItem("ex-hist",JSON.stringify(hist))}catch(e){}
+ if(dbm&&uid){dbm.collection("records").doc(uid).set({days:hist}).catch(function(){})}
+ renderHist()}
+function renderHist(){var m={};
+ function add(o){for(var k in o){var v=o[k];if(v&&(!m[k]||+v.n>m[k].n))m[k]={l:"gyr".indexOf(v.l)>=0&&v.l?v.l:"g",n:+v.n||0,t:+v.t||0}}}
+ Object.keys(recs).forEach(function(i){add(recs[i])});add(hist);
+ var h="",wk=0,st=0,on=true;
+ for(var i=0;i<14;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),v=m[dkey(dt)],did=v&&v.n>0;
+  if(i<7&&did)wk++;if(on){if(did)st++;else if(i>0)on=false}
+  h+='<div class="hrow"><span>'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+N[(dt.getDay()+6)%7]+')</span><span>'+(v?LE[v.l]+' '+v.n+'/'+v.t+(v.t>0&&v.n>=v.t?' ✅':''):'<i>쉼</i>')+'</span></div>'}
+ $("hsum").innerHTML='이번 주 <b>'+wk+'일</b> 운동했어요 · 연속 <b>'+st+'일</b> 🔥';
+ $("hist").innerHTML=h}
+function renderGb(){gb.sort(function(a,b){return b.at-a.at});
+ $("gbl").innerHTML=gb.slice(0,40).map(function(m){var d=new Date(m.at);return '<div class="msg"><b>'+esc(m.name||"가족")+'</b> <small>'+(d.getMonth()+1)+'/'+d.getDate()+'</small>'+(m.own?'<button class="del" data-id="'+m.at+'">삭제</button>':'')+'<p>'+esc(m.t)+'</p></div>'}).join("")||'<div class="msg"><p>첫 응원 메시지를 남겨 주세요 💌</p></div>'}
+$("gbpost").onclick=async function(){var t=$("gbt").value.trim().slice(0,300),nm=$("gbn").value.trim().slice(0,20)||"가족";
+ if(!t||!dbm)return;this.disabled=true;
+ try{var ref=dbm.collection("guestbook").doc(uid),s=await ref.get(),ms=(s.exists&&s.data().msgs)||[];
+  await ref.set({name:nm,msgs:ms.concat([{t:t,at:Date.now()}]).slice(-30)});$("gbt").value="";
+  try{localStorage.setItem("ex-name",nm)}catch(e){}
+ }catch(e){alert("저장하지 못했어요. 잠시 후 다시 해 주세요.")}
+ this.disabled=false};
+$("gbl").onclick=async function(e){var b=e.target.closest(".del");if(!b||!dbm)return;var at=+b.dataset.id;
+ try{var ref=dbm.collection("guestbook").doc(uid),s=await ref.get(),x=s.data()||{};await ref.set({name:x.name||"가족",msgs:(x.msgs||[]).filter(function(m){return +m.at!==at})})}catch(e){}};
+(async function(){var off=function(){$("gbform").style.display="none";$("gbnote").style.display="block"};
+ try{var u=await claude.use("user"),db=await claude.use("db");if(!u||!db){off();return}
+  uid=await u.id();dbm=db;
+  db.collection("guestbook").onSnapshot(function(s){gb=[];s.docs.forEach(function(d){var x=d.data()||{};(x.msgs||[]).forEach(function(m){gb.push({name:x.name,t:String(m.t||""),at:+m.at||0,own:d.id===uid})})});renderGb()},function(){});
+  db.collection("records").onSnapshot(function(s){recs={};s.docs.forEach(function(d){recs[d.id]=(d.data()||{}).days||{}});renderHist()},function(){});
+ }catch(e){off()}})();
+render();renderHist();renderGb();
+</script>
+</body>
+</html>
